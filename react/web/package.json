@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@types/node": "^26.6.11",
-    "axon-gui": "^1.5.2",
+    "axon-gui": "^1.5.3",
     "promise-retry": "^2.0.1",
     "qwebchannel": "^6.2.0",
     "react": "^19.3.1",

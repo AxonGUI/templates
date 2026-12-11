@@ -11,7 +11,7 @@
     "types:check": "axon-gui types --check"
   },
   "dependencies": {
-    "axon-gui": "^1.5.14",
+    "axon-gui": "^1.5.15",
     "promise-retry": "^2.0.1",
     "qwebchannel": "^6.2.0",
     "uuid": ">=14.0.0",

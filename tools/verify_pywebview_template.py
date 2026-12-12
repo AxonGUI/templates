@@ -49,7 +49,9 @@ def main() -> int:
                     break
                 time.sleep(0.2)
             outcome["ready"] = ready
-            outcome["api"] = window.evaluate_js("window.__axonApiKeys || null")
+            outcome["api"] = window.evaluate_js(
+                "JSON.stringify({pw: typeof window.pywebview, api: window.pywebview ? Object.keys(window.pywebview.api||{}) : null})"
+            )
             outcome["probe"] = window.evaluate_js("window.__axonProbe || null")
         except Exception as exc:  # noqa: BLE001
             outcome["error"] = f"{type(exc).__name__}: {exc}"

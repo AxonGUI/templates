@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Axon · pywebview</title>
+    <!-- 窗口名：必须和 main.py 里 open_window 的名字、AxonController 的第一个参数一致 -->
+    <script>window.__axonWebName = "MainView";</script>
+  </head>
+  <body>
+    <main>
+      <h1>Axon + pywebview</h1>
+      <p class="hint">这个窗口没有用 Qt：WebView 由系统提供。</p>
+      <button id="call">调一次 Python</button>
+      <p id="greeting">…</p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

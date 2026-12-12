@@ -1,4 +1,4 @@
-import { Axon, AxonInit, PyWebviewTransport } from "axon-gui";
+import { Axon, AxonInit, PyWebviewTransport, setTransport } from "axon-gui";
 import "./style.css";
 
 // 启动失败时把原因留在窗口里：契约测试只读这个对象，不用翻浏览器控制台。
@@ -9,7 +9,7 @@ window.addEventListener("error", (event) => ready({ error: String(event.error ??
 
 // pywebview 的通道：上行 window.pywebview.api.axon_handle，下行宿主 evaluate_js 推回。
 try {
-  Axon.setTransport(new PyWebviewTransport());
+  setTransport(new PyWebviewTransport());
   await AxonInit();
 } catch (error) {
   ready({ error: `${(error as Error)?.name}: ${(error as Error)?.message ?? error}` });

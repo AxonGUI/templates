@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "axon-gui": "^2.0.0"
+    "axon-gui": "^2.0.3"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

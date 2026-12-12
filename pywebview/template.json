@@ -1,0 +1,16 @@
+{
+  "id": "pywebview",
+  "title": "pywebview + Vite（无 Qt，系统 WebView）",
+  "description": "用系统 WebView（Linux WebKitGTK / macOS WKWebView / Windows WebView2）开窗，不装 Qt；页面里一行 await AxonInit() 就能调 Python。",
+  "web": {
+    "dir": "web",
+    "install": "npm install",
+    "build": "npm run build",
+    "dist": "dist",
+    "dev": "npm run dev",
+    "index": "index.html"
+  },
+  "deps": [
+    "pywebview>=6.2"
+  ]
+}

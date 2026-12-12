@@ -1,10 +1,20 @@
 import { Axon, AxonInit, PyWebviewTransport } from "axon-gui";
 import "./style.css";
 
-// pywebview 的通道：上行 window.pywebview.api.axon_handle，下行宿主 evaluate_js 推回。
-Axon.setTransport(new PyWebviewTransport());
+// 启动失败时把原因留在窗口里：契约测试只读这个对象，不用翻浏览器控制台。
+const ready = (value: unknown) => {
+  (window as unknown as { __axonReady?: unknown }).__axonReady = value;
+};
+window.addEventListener("error", (event) => ready({ error: String(event.error ?? event.message) }));
 
-await AxonInit();
+// pywebview 的通道：上行 window.pywebview.api.axon_handle，下行宿主 evaluate_js 推回。
+try {
+  Axon.setTransport(new PyWebviewTransport());
+  await AxonInit();
+} catch (error) {
+  ready({ error: `${(error as Error)?.name}: ${(error as Error)?.message ?? error}` });
+  throw error;
+}
 
 const call = document.querySelector<HTMLButtonElement>("#call")!;
 const greeting = document.querySelector<HTMLParagraphElement>("#greeting")!;
@@ -13,9 +23,13 @@ async function sayHello(): Promise<void> {
   // 控制器名是类名（Greeter），方法名 greet；不需要任何注册表。
   const text = await Axon.Greeter.greet("pywebview");
   greeting.textContent = text;
-  (window as unknown as { __axonReady?: unknown }).__axonReady = { greeting: text };
+  ready({ greeting: text });
 }
 
 call.addEventListener("click", () => void sayHello());
 // 启动即调一次，契约测试直接等 __axonReady
-await sayHello();
+try {
+  await sayHello();
+} catch (error) {
+  ready({ error: `${(error as Error)?.name}: ${(error as Error)?.message ?? error}` });
+}

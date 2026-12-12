@@ -16,7 +16,6 @@ async function waitForBridge(timeoutMs = 15000): Promise<boolean> {
   while (Date.now() < deadline) {
     const api = (window as unknown as { pywebview?: { api?: Record<string, unknown> } }).pywebview?.api;
     if (api && typeof api.axon_handle === "function") return true;
-    ready({ phase: "waiting-bridge", hasPywebview: typeof (window as unknown as { pywebview?: unknown }).pywebview });
     await new Promise((resolve) => setTimeout(resolve, 200));
   }
   return false;

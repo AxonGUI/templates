@@ -8,9 +8,13 @@ const ready = (value: unknown) => {
 window.addEventListener("error", (event) => ready({ error: String(event.error ?? event.message) }));
 
 // pywebview 的通道：上行 window.pywebview.api.axon_handle，下行宿主 evaluate_js 推回。
+ready({ phase: "begin" });
 try {
+  ready({ phase: "setTransport" });
   setTransport(new PyWebviewTransport());
-  await AxonInit();
+  ready({ phase: "init" });
+  const status = await AxonInit();
+  ready({ phase: "inited", status });
 } catch (error) {
   ready({ error: `${(error as Error)?.name}: ${(error as Error)?.message ?? error}` });
   throw error;

@@ -15,6 +15,29 @@ try {
   ready({ phase: "init" });
   const status = await AxonInit();
   ready({ phase: "inited", status });
+  // 诊断：宿主暴露了哪些 api；再手发一条原始请求看宿主是否回包。
+  const api = (window as unknown as { pywebview?: { api?: Record<string, unknown> } }).pywebview?.api;
+  (window as unknown as { __axonApiKeys?: string[] }).__axonApiKeys = api ? Object.keys(api) : [];
+  if (api && typeof api.axon_handle === "function") {
+    const prev = (window as unknown as { __axonSignal?: (k: string, p: string) => void }).__axonSignal;
+    (window as unknown as { __axonSignal?: (k: string, p: string) => void }).__axonSignal = (k, p) => {
+      (window as unknown as { __axonProbe?: unknown }).__axonProbe = { kind: k, payload: p };
+      if (prev) prev(k, p);
+    };
+    const raw = JSON.stringify({
+      type: "call",
+      web_name: "MainView",
+      call_id: "probe-1",
+      controller_id: "Greeter",
+      func: "greet",
+      args: ["probe"],
+      kwargs: {},
+    });
+    (api.axon_handle as (s: string) => Promise<unknown>)(raw).then(
+      (r) => ready({ phase: "probe-sent", returned: r }),
+      (e) => ready({ phase: "probe-error", error: String(e) }),
+    );
+  }
 } catch (error) {
   ready({ error: `${(error as Error)?.name}: ${(error as Error)?.message ?? error}` });
   throw error;

@@ -45,7 +45,7 @@ def main() -> int:
                 diag = window.evaluate_js("window.__axonDiag || null")
                 if diag:
                     outcome["diag"] = diag
-                if ready:
+                if isinstance(ready, dict) and ("greeting" in ready or "error" in ready):
                     break
                 time.sleep(0.2)
             outcome["ready"] = ready

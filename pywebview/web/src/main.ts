@@ -31,6 +31,13 @@ async function sayHello(): Promise<void> {
 }
 
 call.addEventListener("click", () => void sayHello());
+// 看门狗：主线程若卡在某个 await 上，6 秒后把阶段写出来（契约测试会打印）。
+setTimeout(() => {
+  const w = window as unknown as { __axonReady?: unknown };
+  if (!w.__axonReady || (w.__axonReady as any).phase) {
+    w.__axonDiag = { phase: "watchdog", last: w.__axonReady ?? null };
+  }
+}, 6000);
 // 启动即调一次，契约测试直接等 __axonReady
 try {
   await sayHello();

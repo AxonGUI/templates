@@ -42,6 +42,9 @@ def main() -> int:
             ready = None
             while time.time() < deadline:
                 ready = window.evaluate_js("window.__axonReady || null")
+            diag = window.evaluate_js("window.__axonDiag || null")
+            if diag:
+                outcome["diag"] = diag
                 if ready:
                     break
                 time.sleep(0.2)

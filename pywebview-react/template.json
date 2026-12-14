@@ -1,0 +1,16 @@
+{
+  "id": "pywebview-react",
+  "title": "pywebview + React（系统 WebView）",
+  "description": "React 前端 + pywebview 系统 WebView，不装 Qt；页面里一行 await AxonInit() 就能调 Python。",
+  "web": {
+    "dir": "web",
+    "install": "npm install",
+    "build": "npm run build",
+    "dist": "dist",
+    "dev": "npm run dev",
+    "index": "index.html"
+  },
+  "deps": [
+    "pywebview>=6.2"
+  ]
+}

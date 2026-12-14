@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        template: [vue, react, angular]
+        template: [vue, react, angular, pywebview, pywebview-vue, pywebview-react, pywebview-angular]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -76,8 +76,12 @@ jobs:
         run: python tools/verify_template.py --template ${{ matrix.template }}
 
   pywebview:
-    name: 契约测试（pywebview，系统 WebView）
+    name: 契约测试（${{ matrix.template }}，系统 WebView）
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [pywebview, pywebview-vue, pywebview-react, pywebview-angular]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -98,12 +102,12 @@ jobs:
           /tmp/pwvenv/bin/pip install "axon-gui>=6.0.7" "pywebview>=6.2"
           /tmp/pwvenv/bin/python -c "import gi; print('PyGObject', gi.__file__)"
       - name: lockfile 与 package.json 对齐
-        working-directory: pywebview/web
+        working-directory: ${{ matrix.template }}/web
         run: node ../../tools/check_lockfile.cjs .
       - name: 装前端依赖并构建
-        working-directory: pywebview/web
+        working-directory: ${{ matrix.template }}/web
         run: |
           npm install --no-audit --no-fund
           npm run build
       - name: 开窗 → 调 Python → 断言回包
-        run: xvfb-run -a -s "-screen 0 1280x900x24" /tmp/pwvenv/bin/python tools/verify_pywebview_template.py
+        run: xvfb-run -a -s "-screen 0 1280x900x24" /tmp/pwvenv/bin/python tools/verify_pywebview_template.py ${{ matrix.template }}

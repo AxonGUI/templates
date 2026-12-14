@@ -48,14 +48,17 @@ def main(argv: list[str]) -> int:
     def driver() -> None:
         try:
             window.events.loaded.wait(20)
-            window.evaluate_js("document.querySelector('button') && document.querySelector('button').click()")
-            deadline = time.time() + 30
+            deadline = time.time() + 40
             text = ""
+            # AxonInit 与前端挂载都是异步的：反复点按钮，直到页面出现结果文字。
             while time.time() < deadline:
+                window.evaluate_js(
+                    "(() => { const b = document.querySelector('button'); if (b) b.click(); })()"
+                )
                 text = window.evaluate_js("document.body.innerText || ''") or ""
                 if MARK in text:
                     break
-                time.sleep(0.2)
+                time.sleep(1.0)
             outcome["text"] = text[-200:]
         except Exception as exc:  # noqa: BLE001
             outcome["error"] = f"{type(exc).__name__}: {exc}"

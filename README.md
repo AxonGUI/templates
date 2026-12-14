@@ -4,11 +4,12 @@
 
 ```bash
 axon-gui init --list                      # 列出模板
-axon-gui init myapp -t vue                # 默认 Vue 3
-axon-gui init myapp -t react              # React 19
-axon-gui init myapp -t angular            # Angular 22
-axon-gui init myapp -t react --shell      # 无边框窗口版（加 axon-shell）
-axon-gui init myapp -t pywebview          # 不装 Qt，用系统 WebView
+axon-gui init myapp -t pyside6-vue        # 默认：PySide6 + Vue 3
+axon-gui init myapp -t pyside6-react      # PySide6 + React 19
+axon-gui init myapp -t pyside6-angular    # PySide6 + Angular 22
+axon-gui init myapp -t pyside6-react --shell  # 无边框窗口版（加 axon-shell）
+axon-gui init myapp -t pywebview-vanilla  # 不装 Qt，用系统 WebView
+axon-gui init myapp -t tauri-vue          # Tauri 2 + Rust 宿主
 axon-gui init myapp -t pywebview-vue      # pywebview + Vue 3
 axon-gui init myapp -t pywebview-react    # pywebview + React 19
 axon-gui init myapp -t pywebview-angular  # pywebview + Angular
@@ -16,17 +17,18 @@ axon-gui init myapp -t pywebview-angular  # pywebview + Angular
 
 模板不随框架发版，`axon-gui init` 每次都从本仓库 `main` 分支取最新版。
 
-## 四套模板
+## 十套模板
 
 | id | 前端 | 构建 | 入口 HTML | `--shell` |
 | --- | --- | --- | --- | --- |
-| `vue` | Vue 3 + Vite + TS | `npm run build` → `dist` | `web/index.html` | ✓ |
-| `react` | React 19 + Vite + TS | `npm run build` → `dist` | `web/index.html` | ✓ |
-| `angular` | Angular 22 | `npm run build` → `dist/browser` | `web/src/index.html` | ✓ |
-| `pywebview` | 原生 TS + Vite | `npm run build` → `dist` | `web/index.html` | — |
+| `pyside6-vue` | Vue 3 + Vite + TS | `npm run build` → `dist` | `web/index.html` | ✓ |
+| `pyside6-react` | React 19 + Vite + TS | `npm run build` → `dist` | `web/index.html` | ✓ |
+| `pyside6-angular` | Angular 22 | `npm run build` → `dist/browser` | `web/src/index.html` | ✓ |
+| `pywebview-vanilla` | 原生 TS + Vite | `npm run build` → `dist` | `web/index.html` | — |
 | `pywebview-vue` | Vue 3 + Vite + TS | `npm run build` → `dist` | `web/index.html` | — |
 | `pywebview-react` | React 19 + Vite + TS | `npm run build` → `dist` | `web/index.html` | — |
 | `pywebview-angular` | Angular 22 | `npm run build` → `dist/browser` | `web/src/index.html` | — |
+| `tauri-vue` / `tauri-react` / `tauri-angular` | 同上前端 | `npm run build` → `dist` | — | Rust 宿主 |
 
 `--shell` 就是把 `shell/main.py` 覆盖成入口、`shell/index.html` 覆盖成页面入口（顶栏 + 三个窗口按钮），再正常构建一次；前端代码不用改。
 
@@ -102,8 +104,8 @@ declare module "axon-gui" {
 ## 验证
 
 ```bash
-python tools/verify_template.py --template vue
-python tools/verify_template.py --template react --shell
+python tools/verify_template.py --template pyside6-vue
+python tools/verify_template.py --template pyside6-react --shell
 python tools/verify_template.py --template angular --shell
 ```
 

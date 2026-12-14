@@ -2,45 +2,81 @@
   "schema": 1,
   "templates": [
     {
-      "id": "vue",
+      "id": "pyside6-vue",
       "title": "Vue 3 + Vite + TypeScript",
-      "dir": "vue",
-      "description": "Vue 3 单文件组件，Vite 构建；页面里一行 await AxonInit() 就能调 Python。"
+      "dir": "pyside6-vue",
+      "description": "Vue 3 单文件组件，Vite 构建；页面里一行 await AxonInit() 就能调 Python。",
+      "aliases": [
+        "vue"
+      ]
     },
     {
-      "id": "react",
+      "id": "pyside6-react",
       "title": "React 19 + Vite + TypeScript",
-      "dir": "react",
-      "description": "函数组件 + hooks，Vite 构建；同一套通道 API。"
+      "dir": "pyside6-react",
+      "description": "函数组件 + hooks，Vite 构建；同一套通道 API。",
+      "aliases": [
+        "react"
+      ]
     },
     {
-      "id": "angular",
+      "id": "pyside6-angular",
       "title": "Angular 22 + TypeScript",
-      "dir": "angular",
-      "description": "独立组件 + signals，Angular CLI 构建；同一套通道 API。"
+      "dir": "pyside6-angular",
+      "description": "独立组件 + signals，Angular CLI 构建；同一套通道 API。",
+      "aliases": [
+        "angular"
+      ]
     },
     {
-      "id": "pywebview",
-      "dir": "pywebview",
-      "title": "pywebview + Vite（无 Qt）"
+      "id": "pywebview-vanilla",
+      "dir": "pywebview-vanilla",
+      "title": "pywebview + Vite（无 Qt）",
+      "aliases": [
+        "pywebview"
+      ]
     },
     {
       "id": "pywebview-vue",
       "dir": "pywebview-vue",
       "title": "pywebview + Vue 3",
-      "description": "pywebview + Vue 3：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。"
+      "description": "pywebview + Vue 3：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。",
+      "aliases": []
     },
     {
       "id": "pywebview-react",
       "dir": "pywebview-react",
       "title": "pywebview + React 19",
-      "description": "pywebview + React 19：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。"
+      "description": "pywebview + React 19：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。",
+      "aliases": []
     },
     {
       "id": "pywebview-angular",
       "dir": "pywebview-angular",
       "title": "pywebview + Angular",
-      "description": "pywebview + Angular：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。"
+      "description": "pywebview + Angular：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。",
+      "aliases": []
+    },
+    {
+      "id": "tauri-vue",
+      "dir": "tauri-vue",
+      "title": "Tauri 2 + Vue 3",
+      "aliases": [],
+      "description": "Tauri 2 + Vue 3：Rust 宿主 + 系统 WebView，控制器写在 src-tauri。"
+    },
+    {
+      "id": "tauri-react",
+      "dir": "tauri-react",
+      "title": "Tauri 2 + React 19",
+      "aliases": [],
+      "description": "Tauri 2 + React 19：Rust 宿主 + 系统 WebView，控制器写在 src-tauri。"
+    },
+    {
+      "id": "tauri-angular",
+      "dir": "tauri-angular",
+      "title": "Tauri 2 + Angular",
+      "aliases": [],
+      "description": "Tauri 2 + Angular：Rust 宿主 + 系统 WebView，控制器写在 src-tauri。"
     }
   ]
 }

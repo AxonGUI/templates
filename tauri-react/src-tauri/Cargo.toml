@@ -1,0 +1,13 @@
+[package]
+name = "axon-template-tauri-react"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["wry", "tray-icon"] }
+serde_json = "1"
+axon-tauri-host = { git = "https://github.com/AxonGUI/Axon", tag = "v6.0.8", package = "axon-tauri-host" }
+axon-controller = { git = "https://github.com/AxonGUI/Axon", tag = "v6.0.8", package = "axon-controller" }

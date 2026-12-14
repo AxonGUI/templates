@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        template: [vue, react, angular, pywebview, pywebview-vue, pywebview-react, pywebview-angular]
+        template: [pyside6-vue, pyside6-react, pyside6-angular, pywebview-vanilla, pywebview-vue, pywebview-react, pywebview-angular, tauri-vue, tauri-react, tauri-angular]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        template: [vue, react, angular]
+        template: [pyside6-vue, pyside6-react, pyside6-angular]
     env:
       QT_QPA_PLATFORM: offscreen
       QTWEBENGINE_CHROMIUM_FLAGS: --no-sandbox --disable-gpu --disable-dev-shm-usage
@@ -60,7 +60,7 @@ jobs:
       - name: 装 axon-gui / axon-shell
         run: |
           python -m pip install -U pip
-          python -m pip install --upgrade "axon-gui>=6.0.7" "axon-shell>=0.4.5"
+          python -m pip install --upgrade "axon-gui>=6.0.8" "axon-shell>=0.4.6"
       - name: lockfile 与 package.json 对齐
         working-directory: ${{ matrix.template }}/web
         run: node ../../tools/check_lockfile.cjs .
@@ -81,7 +81,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        template: [pywebview, pywebview-vue, pywebview-react, pywebview-angular]
+        template: [pywebview-vanilla, pywebview-vue, pywebview-react, pywebview-angular]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -99,7 +99,7 @@ jobs:
         run: |
           /usr/bin/python3.12 -m venv --system-site-packages /tmp/pwvenv
           /tmp/pwvenv/bin/pip install -U pip
-          /tmp/pwvenv/bin/pip install "axon-gui>=6.0.7" "pywebview>=6.2"
+          /tmp/pwvenv/bin/pip install "axon-gui>=6.0.8" "pywebview>=6.2"
           /tmp/pwvenv/bin/python -c "import gi; print('PyGObject', gi.__file__)"
       - name: lockfile 与 package.json 对齐
         working-directory: ${{ matrix.template }}/web
@@ -111,3 +111,31 @@ jobs:
           npm run build
       - name: 开窗 → 调 Python → 断言回包
         run: xvfb-run -a -s "-screen 0 1280x900x24" /tmp/pwvenv/bin/python tools/verify_pywebview_template.py ${{ matrix.template }}
+
+  tauri:
+    name: 编译 ${{ matrix.template }}（Rust 宿主）
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        template: [tauri-vue, tauri-react, tauri-angular]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@stable
+      - name: 装 Tauri Linux 依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf \
+            libgtk-3-dev libsoup-3.0-dev
+      - name: 构建前端
+        working-directory: ${{ matrix.template }}/web
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: 编译 src-tauri
+        working-directory: ${{ matrix.template }}/src-tauri
+        run: cargo build --release

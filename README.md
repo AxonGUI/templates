@@ -9,6 +9,9 @@ axon-gui init myapp -t react              # React 19
 axon-gui init myapp -t angular            # Angular 22
 axon-gui init myapp -t react --shell      # 无边框窗口版（加 axon-shell）
 axon-gui init myapp -t pywebview          # 不装 Qt，用系统 WebView
+axon-gui init myapp -t pywebview-vue      # pywebview + Vue 3
+axon-gui init myapp -t pywebview-react    # pywebview + React 19
+axon-gui init myapp -t pywebview-angular  # pywebview + Angular
 ```
 
 模板不随框架发版，`axon-gui init` 每次都从本仓库 `main` 分支取最新版。
@@ -21,6 +24,9 @@ axon-gui init myapp -t pywebview          # 不装 Qt，用系统 WebView
 | `react` | React 19 + Vite + TS | `npm run build` → `dist` | `web/index.html` | ✓ |
 | `angular` | Angular 22 | `npm run build` → `dist/browser` | `web/src/index.html` | ✓ |
 | `pywebview` | 原生 TS + Vite | `npm run build` → `dist` | `web/index.html` | — |
+| `pywebview-vue` | Vue 3 + Vite + TS | `npm run build` → `dist` | `web/index.html` | — |
+| `pywebview-react` | React 19 + Vite + TS | `npm run build` → `dist` | `web/index.html` | — |
+| `pywebview-angular` | Angular 22 | `npm run build` → `dist/browser` | `web/src/index.html` | — |
 
 `--shell` 就是把 `shell/main.py` 覆盖成入口、`shell/index.html` 覆盖成页面入口（顶栏 + 三个窗口按钮），再正常构建一次；前端代码不用改。
 

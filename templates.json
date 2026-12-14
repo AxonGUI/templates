@@ -23,6 +23,24 @@
       "id": "pywebview",
       "dir": "pywebview",
       "title": "pywebview + Vite（无 Qt）"
+    },
+    {
+      "id": "pywebview-vue",
+      "dir": "pywebview-vue",
+      "title": "pywebview + Vue 3",
+      "description": "pywebview + Vue 3：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。"
+    },
+    {
+      "id": "pywebview-react",
+      "dir": "pywebview-react",
+      "title": "pywebview + React 19",
+      "description": "pywebview + React 19：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。"
+    },
+    {
+      "id": "pywebview-angular",
+      "dir": "pywebview-angular",
+      "title": "pywebview + Angular",
+      "description": "pywebview + Angular：系统 WebView 开窗，不装 Qt；前端与 Qt 版一致，只换宿主引导。"
     }
   ]
 }

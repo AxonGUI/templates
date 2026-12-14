@@ -39,7 +39,7 @@ pywebview 的应用用 PyInstaller 打包即可（没有 Qt 运行时）：
 
 ```bash
 pip install pyinstaller
-pyinstaller --noconfirm --windowed --add-data "web/dist:web/dist" main.py
+pyinstaller --noconfirm --windowed --add-data "web/dist/browser:web/dist/browser" main.py
 ```
 
 Linux 的 WebKitGTK 依赖由系统提供，分发时在目标机装 `gir1.2-webkit2-4.1`

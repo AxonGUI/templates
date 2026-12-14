@@ -45,7 +45,7 @@ def start_server(directory: Path, port: int = 0, host: str = "127.0.0.1"):
 def build_url() -> str:
     if os.environ.get("WEB_ENV") == "dev":
         return DEV_URL
-    dist_dir = BASE_DIR / "web" / "dist"
+    dist_dir = BASE_DIR / "web" / "dist" / "browser"
     if not (dist_dir / "index.html").is_file():
         print(f"[axon] 找不到前端构建产物: {dist_dir}", file=sys.stderr)
         print("[axon] 先执行: cd web && npm install && npm run build", file=sys.stderr)

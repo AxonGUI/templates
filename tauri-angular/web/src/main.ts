@@ -22,3 +22,7 @@ void bootstrapTauri().then(() => AxonInit())
     }
   })
   .catch((err) => console.warn("[axon] AxonInit 失败:", err));
+
+// 开窗验收：宿主在 AXON_VERIFY=1 时调用它，结论变成进程退出码（模板 CI 用）。
+(window as unknown as { __axonVerify?: () => Promise<boolean> }).__axonVerify = async () =>
+  (await AxonLib.Axon.Greeter.add(2, 3)) === 5;

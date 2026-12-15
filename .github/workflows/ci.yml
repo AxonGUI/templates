@@ -139,3 +139,10 @@ jobs:
       - name: 编译 src-tauri
         working-directory: ${{ matrix.template }}/src-tauri
         run: cargo build --release
+      - name: 开窗验收（xvfb + AXON_VERIFY）
+        working-directory: ${{ matrix.template }}/src-tauri
+        run: |
+          sudo apt-get install -y --no-install-recommends xvfb
+          BIN=$(sed -n 's/^name = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          echo "二进制: $BIN"
+          xvfb-run -a -s "-screen 0 1280x800x24" env AXON_VERIFY=1 timeout 180 "./target/release/$BIN"

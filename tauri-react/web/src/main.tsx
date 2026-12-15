@@ -28,6 +28,17 @@ void bootstrapTauri().then(() => AxonInit())
   })
   .catch((err) => console.warn("[axon] AxonInit 失败:", err));
 
-// 开窗验收：宿主在 AXON_VERIFY=1 时调用它，结论变成进程退出码（模板 CI 用）。
-(window as unknown as { __axonVerify?: () => Promise<boolean> }).__axonVerify = async () =>
-  (await AxonLib.Axon.Greeter.add(2, 3)) === 5;
+// 开窗验收（CI 构建时带 VITE_AXON_VERIFY=1）：跑一次控制器往返，把结论交给宿主退出。
+if (import.meta.env.VITE_AXON_VERIFY === "1") {
+  const tauri = (window as unknown as { __TAURI__?: { core: { invoke(c: string, a: unknown): Promise<unknown> } } }).__TAURI__;
+  if (tauri) {
+    void (async () => {
+      try {
+        const ok = (await AxonLib.Axon.Greeter.add(2, 3)) === 5;
+        await tauri.core.invoke("axon_verify_done", { ok, detail: `add=${ok}` });
+      } catch (err) {
+        await tauri.core.invoke("axon_verify_done", { ok: false, detail: String(err) });
+      }
+    })();
+  }
+}

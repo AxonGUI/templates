@@ -133,6 +133,8 @@ jobs:
             libgtk-3-dev libsoup-3.0-dev
       - name: 构建前端
         working-directory: ${{ matrix.template }}/web
+        env:
+          VITE_AXON_VERIFY: "1"
         run: |
           npm install --no-audit --no-fund
           npm run build

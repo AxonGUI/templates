@@ -17,7 +17,8 @@ void bootstrapTauri().then(() => AxonInit())
     }
     // 开窗验收（CI 构建带 VITE_AXON_VERIFY=1）：AxonInit 就绪后跑一次控制器往返。
     const verifyEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-    if (verifyEnv["VITE_AXON_VERIFY"] === "1") {
+    const hostVerify = (window as unknown as { __AXON_VERIFY?: boolean }).__AXON_VERIFY === true;
+    if (hostVerify || verifyEnv["VITE_AXON_VERIFY"] === "1") {
       const tauri = (window as unknown as { __TAURI__?: { core: { invoke(c: string, a: unknown): Promise<unknown> } } }).__TAURI__;
       void (async () => {
         try {

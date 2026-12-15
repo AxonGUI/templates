@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "dev.axongui.template.tauri.angular",
   "build": {
-    "frontendDist": "../web/dist"
+    "frontendDist": "../web/dist/browser"
   },
   "app": {
     "withGlobalTauri": true,

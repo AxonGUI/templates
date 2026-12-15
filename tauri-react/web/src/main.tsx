@@ -21,25 +21,22 @@ void bootstrapTauri().then(() => AxonInit())
       return;
     }
     // 无边框窗口版（axon-gui init --shell）：顶栏在 index.html 里，这里只负责启用拖拽。
+    // 开窗验收（CI 构建带 VITE_AXON_VERIFY=1）：AxonInit 就绪后跑一次控制器往返。
+    const verifyEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
+    if (verifyEnv["VITE_AXON_VERIFY"] === "1") {
+      const tauri = (window as unknown as { __TAURI__?: { core: { invoke(c: string, a: unknown): Promise<unknown> } } }).__TAURI__;
+      void (async () => {
+        try {
+          const ok = (await AxonLib.Axon.Greeter.add(2, 3)) === 5;
+          await tauri?.core.invoke("axon_verify_done", { ok, detail: `add=${ok}` });
+        } catch (err) {
+          await tauri?.core.invoke("axon_verify_done", { ok: false, detail: String(err) });
+        }
+      })();
+    }
     if (document.body.dataset.shell === "1") {
       const shell = (window as unknown as { AxonShell?: { init(o: unknown): void } }).AxonShell;
       shell?.init({ axon: AxonLib });
     }
   })
   .catch((err) => console.warn("[axon] AxonInit 失败:", err));
-
-// 开窗验收（CI 构建时带 VITE_AXON_VERIFY=1）：跑一次控制器往返，把结论交给宿主退出。
-const verifyEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-if (verifyEnv.VITE_AXON_VERIFY === "1") {
-  const tauri = (window as unknown as { __TAURI__?: { core: { invoke(c: string, a: unknown): Promise<unknown> } } }).__TAURI__;
-  if (tauri) {
-    void (async () => {
-      try {
-        const ok = (await AxonLib.Axon.Greeter.add(2, 3)) === 5;
-        await tauri.core.invoke("axon_verify_done", { ok, detail: `add=${ok}` });
-      } catch (err) {
-        await tauri.core.invoke("axon_verify_done", { ok: false, detail: String(err) });
-      }
-    })();
-  }
-}

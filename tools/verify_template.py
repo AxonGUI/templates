@@ -1,7 +1,7 @@
 """契约测试：把一个模板真的跑起来，断言「页面 → Python → 页面」这条链通。
 
-    python tools/verify_template.py --template vue
-    python tools/verify_template.py --template angular --shell
+    python tools/verify_template.py --template pyside6-vue
+    python tools/verify_template.py --template pyside6-angular --shell
 
 前提：该模板的 web 依赖已安装、前端已构建（web/<dist> 里有 index.html）。
 """

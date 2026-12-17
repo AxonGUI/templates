@@ -1,40 +1,54 @@
 # Axon 模板
 
-`axon-gui init` 用的应用模板，一个目录一套前端框架。
+`axon-gui init` 用的应用模板：三套宿主（PySide6 / pywebview / Tauri 2）× 前端框架，共 10 套。
 
 ```bash
-axon-gui init --list                      # 列出模板
-axon-gui init myapp -t pyside6-vue        # 默认：PySide6 + Vue 3
-axon-gui init myapp -t pyside6-react      # PySide6 + React 19
-axon-gui init myapp -t pyside6-angular    # PySide6 + Angular 22
-axon-gui init myapp -t pyside6-react --shell  # 无边框窗口版（加 axon-shell）
-axon-gui init myapp -t pywebview-vanilla  # 不装 Qt，用系统 WebView
-axon-gui init myapp -t tauri-vue          # Tauri 2 + Rust 宿主
-axon-gui init myapp -t pywebview-vue      # pywebview + Vue 3
-axon-gui init myapp -t pywebview-react    # pywebview + React 19
-axon-gui init myapp -t pywebview-angular  # pywebview + Angular
+axon-gui init --list                        # 列出全部 10 套
+axon-gui init myapp -t pyside6-vue          # 默认：PySide6 + Vue 3
+axon-gui init myapp -t pyside6-react        # PySide6 + React 19
+axon-gui init myapp -t pyside6-angular      # PySide6 + Angular 22
+axon-gui init myapp -t pyside6-vue --shell  # 无边框窗口版（加 axon-shell）
+axon-gui init myapp -t pywebview-vanilla    # 不装 Qt，用系统 WebView
+axon-gui init myapp -t pywebview-vue        # pywebview + Vue 3
+axon-gui init myapp -t pywebview-react      # pywebview + React 19
+axon-gui init myapp -t pywebview-angular    # pywebview + Angular 22
 ```
+
+`vue` / `react` / `angular` 是 `pyside6-*` 的别名，`pywebview` 是 `pywebview-vanilla` 的别名。
+
+`axon-gui init` 只生成 Python 宿主的 7 套（PySide6 3 套 + pywebview 4 套）。Tauri 2 的 3 套（`tauri-*`）没有 `template.json`，CLI 也不会生成 Rust 工程，所以不能用 `init` 生成；克隆本仓库后直接构建运行：
+
+```bash
+cd tauri-vue/web && npm install && npm run build && cd ..
+cd src-tauri && cargo run --release         # 需要 Rust 工具链与 Tauri 系统依赖
+```
+
+`tauri-vue` 可换成 `tauri-react` / `tauri-angular`。Rust 控制器写在 `src-tauri/src/main.rs`（`#[axon_controller::controller]`），前端照常 `await AxonInit()`；`src-tauri/Cargo.toml` 用 git tag 依赖 `axon-tauri-host` / `axon-controller`（6.0.15）。
 
 模板不随框架发版，`axon-gui init` 每次都从本仓库 `main` 分支取最新版。
 
 ## 十套模板
 
-| id | 前端 | 构建 | 入口 HTML | `--shell` |
-| --- | --- | --- | --- | --- |
-| `pyside6-vue` | Vue 3 + Vite + TS | `npm run build` → `dist` | `web/index.html` | ✓ |
-| `pyside6-react` | React 19 + Vite + TS | `npm run build` → `dist` | `web/index.html` | ✓ |
-| `pyside6-angular` | Angular 22 | `npm run build` → `dist/browser` | `web/src/index.html` | ✓ |
-| `pywebview-vanilla` | 原生 TS + Vite | `npm run build` → `dist` | `web/index.html` | — |
-| `pywebview-vue` | Vue 3 + Vite + TS | `npm run build` → `dist` | `web/index.html` | — |
-| `pywebview-react` | React 19 + Vite + TS | `npm run build` → `dist` | `web/index.html` | — |
-| `pywebview-angular` | Angular 22 | `npm run build` → `dist/browser` | `web/src/index.html` | — |
-| `tauri-vue` / `tauri-react` / `tauri-angular` | 同上前端 | `npm run build` → `dist` | — | Rust 宿主 |
+| id | 宿主 | 前端 | 构建产物 | 入口 HTML | `--shell` |
+| --- | --- | --- | --- | --- | --- |
+| `pyside6-vue` | PySide6 | Vue 3 + Vite + TS | `dist` | `web/index.html` | ✓ |
+| `pyside6-react` | PySide6 | React 19 + Vite + TS | `dist` | `web/index.html` | ✓ |
+| `pyside6-angular` | PySide6 | Angular 22 | `dist/browser` | `web/src/index.html` | ✓ |
+| `pywebview-vanilla` | pywebview | 原生 TS + Vite | `dist` | `web/index.html` | — |
+| `pywebview-vue` | pywebview | Vue 3 + Vite + TS | `dist` | `web/index.html` | — |
+| `pywebview-react` | pywebview | React 19 + Vite + TS | `dist` | `web/index.html` | — |
+| `pywebview-angular` | pywebview | Angular 22 | `dist/browser` | `web/src/index.html` | — |
+| `tauri-vue` | Tauri 2（Rust） | Vue 3 + Vite + TS | `dist` | `web/index.html` | — |
+| `tauri-react` | Tauri 2（Rust） | React 19 + Vite + TS | `dist` | `web/index.html` | — |
+| `tauri-angular` | Tauri 2（Rust） | Angular 22 | `dist/browser` | `web/src/index.html` | — |
 
-`--shell` 就是把 `shell/main.py` 覆盖成入口、`shell/index.html` 覆盖成页面入口（顶栏 + 三个窗口按钮），再正常构建一次；前端代码不用改。
+构建命令都是 `npm run build`。
+
+`--shell` 只适用于 `pyside6-*`：把 `shell/main.py` 覆盖成入口、`shell/index.html` 覆盖成页面入口（顶栏 + 三个窗口按钮），加上 `axon-shell` 依赖，再正常构建一次；前端代码不用改。pywebview / Tauri 模板没有 `shell` 段，`--shell` 会报错「模板 <id> 不支持 --shell（template.json 里没有 shell 段）」。
 
 ## 类型补全
 
-每套模板都带两个脚本：
+PySide6 与 pywebview 的 6 套框架模板（Vue / React / Angular）带两个脚本：
 
 ```bash
 npm run types        # 重新生成 web/src/axon.generated.ts
@@ -43,6 +57,8 @@ npm run types:check  # 只校验（CI 用，生成物过期会失败）
 
 Vue / React 模板还接了 `axon-gui/vite-plugin`：`npm run dev` 启动时和保存文件时自动重生成。
 Angular 没有 Vite，改完 Python 控制器后手动跑一次 `npm run types`。
+
+`pywebview-vanilla` 是原生 TS，没有这两个脚本；Tauri 模板（3 套）的控制器写在 Rust 里，`axon-gui types` 只扫 Python 控制器，模板里的 `web/src/axon.generated.ts` 仅作示例，按 `#[axon_controller::controller]` 手改。
 
 生成物长这样（举例）：
 
@@ -62,13 +78,13 @@ declare module "axon-gui" {
 
 ## 接入契约
 
-`templates.json`（仓库根）只有一个索引：`{id, title, dir, description}`。
+`templates.json`（仓库根，`schema: 1`）是索引：`templates[]` 每项 `{id, title, dir, description?, aliases?}`；`aliases` 供 `axon-gui init -t` 解析别名。
 
-每个模板目录里的 `template.json` 是它跟 CLI 的契约：
+每套 Python 宿主模板目录里的 `template.json` 是它跟 CLI 的契约（`tauri-*` 没有这个文件）：
 
 ```json
 {
-  "id": "vue",
+  "id": "pyside6-vue",
   "title": "Vue 3 + Vite + TypeScript",
   "description": "……",
   "web": {
@@ -87,26 +103,30 @@ declare module "axon-gui" {
 }
 ```
 
+顶层还可以有 `"deps"`：模板自己的运行时依赖，`init` 会写进生成的 `pyproject.toml`（`pywebview-*` 用它加 `"pywebview>=6.2"`；`pywebview-*` 没有 `shell` 段）。
+
 另外三条约定：
 
-1. `main.py` 从 `web/<dist>` 起静态服务，页面地址用 `AxonGUI(WEB_NAME, url)` 或 `AxonShellWindow(...)`。
+1. `main.py` 从 `web/<dist>` 起静态服务，再把界面挂到宿主：PySide6 用 `AxonGUI(WEB_NAME, url)`（`--shell` 时 `AxonShellWindow(...)`），pywebview 用 `PyWebviewHost().open_window(WEB_NAME, url, ...)`。
 2. 页面里先挂载界面、再 `await AxonInit()`（别让通道初始化挡住首屏）。
 3. 控制器放在 `controller/`，`@AxonController("TemplateView")` 的窗口名要和 `main.py` 里的 `WEB_NAME` 一致。
 
 ## 加一套新模板
 
 1. 新建目录，把前端工程放 `web/`；
-2. 写 `template.json`（字段同上），往 `templates.json` 里加一行索引；
+2. 写 `template.json`（字段同上；`tauri-*` 这类非 `init` 生成的模板不需要），往 `templates.json` 里加一行索引（`aliases` 可选）；
 3. 写 `main.py`、`controller/Greeter.py`（`greet(name)` 返回带 Python 痕迹的一句话）；
-4. 加 `shell/main.py` + `shell/index.html`（顶栏用 `data-axon-drag`，按钮用 `data-axon-window="min|max|close"`）；
-5. `python tools/verify_template.py --template <id>`（加 `--shell` 再跑一次）。
+4. 需要 `--shell` 就加 `shell/main.py` + `shell/index.html`（顶栏用 `data-axon-drag`，按钮用 `data-axon-window="min|max|close"`）并在 `template.json` 写 `shell` 段；
+5. `python tools/verify_template.py --template <id>`（加 `--shell` 再跑一次；pywebview 用 `tools/verify_pywebview_template.py <模板目录>`）。
 
 ## 验证
 
 ```bash
 python tools/verify_template.py --template pyside6-vue
 python tools/verify_template.py --template pyside6-react --shell
-python tools/verify_template.py --template angular --shell
+python tools/verify_template.py --template pyside6-angular --shell
 ```
 
-它在临时目录里复制模板、构建、开真窗口、点页面按钮，断言页面显示 `你好，Axon！这句来自 Python。`；`--shell` 还会断言无边框、`window.AxonShell` 存在、拖拽区非空。
+`--template` 只接受完整 id（不接受别名）。它在临时目录里复制模板、构建、开真窗口、点页面按钮，断言页面显示 `你好，Axon！这句来自 Python。`；`--shell` 还会断言无边框、`window.AxonShell` 存在、拖拽区非空。
+
+pywebview 模板的契约测试是 `tools/verify_pywebview_template.py <目录>`（默认 `pywebview`，CI 里传 `pywebview-vue` 等完整 id），需要系统 WebView 与 GUI 环境（Linux 上 `xvfb-run`）。

@@ -6,9 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "types": "axon-gui types",
-    "types:check": "axon-gui types --check"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@types/node": "^26.6.11",

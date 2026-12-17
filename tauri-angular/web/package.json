@@ -5,9 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "dev": "ng serve",
-    "types": "axon-gui types",
-    "types:check": "axon-gui types --check"
+    "dev": "ng serve"
   },
   "private": true,
   "dependencies": {

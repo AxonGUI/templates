@@ -60,7 +60,7 @@ jobs:
       - name: 装 axon-gui / axon-shell
         run: |
           python -m pip install -U pip
-          python -m pip install --upgrade "axon-gui>=6.0.15" "axon-shell>=0.5.3"
+          python -m pip install --upgrade "axon-gui>=6.0.16" "axon-shell>=0.5.4"
       - name: lockfile 与 package.json 对齐
         working-directory: ${{ matrix.template }}/web
         run: node ../../tools/check_lockfile.cjs .
@@ -99,7 +99,7 @@ jobs:
         run: |
           /usr/bin/python3.12 -m venv --system-site-packages /tmp/pwvenv
           /tmp/pwvenv/bin/pip install -U pip
-          /tmp/pwvenv/bin/pip install "axon-gui>=6.0.15" "pywebview>=6.2"
+          /tmp/pwvenv/bin/pip install "axon-gui>=6.0.16" "pywebview>=6.2"
           /tmp/pwvenv/bin/python -c "import gi; print('PyGObject', gi.__file__)"
       - name: lockfile 与 package.json 对齐
         working-directory: ${{ matrix.template }}/web

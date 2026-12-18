@@ -23,7 +23,7 @@ cd tauri-vue/web && npm install && npm run build && cd ..
 cd src-tauri && cargo run --release         # needs the Rust toolchain and Tauri system deps
 ```
 
-`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (6.0.16).
+`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (6.0.17).
 
 Templates are not released with the framework; `axon-gui init` fetches the latest from this repository's `main`.
 
@@ -82,7 +82,7 @@ Every Python-host template directory has a `template.json` — its contract with
   "shell": {
     "main": "shell/main.py",   // frameless window entry
     "index": "shell/index.html", // replacement entry HTML
-    "deps": ["axon-shell>=0.5.4"] // extra deps written to pyproject when --shell is used
+    "deps": ["axon-shell>=0.5.5"] // extra deps written to pyproject when --shell is used
   }
 }
 ```

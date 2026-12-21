@@ -23,7 +23,7 @@ cd tauri-vue/web && npm install && npm run build && cd ..
 cd src-tauri && cargo run --release         # 需要 Rust 工具链与 Tauri 系统依赖
 ```
 
-`tauri-vue` 可换成 `tauri-react` / `tauri-angular`。Rust 控制器写在 `src-tauri/src/main.rs`（`#[axon_controller::controller]`），前端照常 `await AxonInit()`；`src-tauri/Cargo.toml` 用 git tag 依赖 `axon-tauri-host` / `axon-controller`（6.0.17）。
+`tauri-vue` 可换成 `tauri-react` / `tauri-angular`。Rust 控制器写在 `src-tauri/src/main.rs`（`#[axon_controller::controller]`），前端照常 `await AxonInit()`；`src-tauri/Cargo.toml` 用 git tag 依赖 `axon-tauri-host` / `axon-controller`（6.0.18）。
 
 模板不随框架发版，`axon-gui init` 每次都从本仓库 `main` 分支取最新版。
 
@@ -98,7 +98,7 @@ declare module "axon-gui" {
   "shell": {
     "main": "shell/main.py",   // 无边框窗口入口
     "index": "shell/index.html", // 替换入口 HTML
-    "deps": ["axon-shell>=0.5.5"] // --shell 时额外写进 pyproject 的依赖
+    "deps": ["axon-shell>=0.5.6"] // --shell 时额外写进 pyproject 的依赖
   }
 }
 ```

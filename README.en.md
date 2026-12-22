@@ -23,7 +23,7 @@ cd tauri-vue/web && npm install && npm run build && cd ..
 cd src-tauri && cargo run --release         # needs the Rust toolchain and Tauri system deps
 ```
 
-`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (6.0.20).
+`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (7.0.0).
 
 Templates are not released with the framework; `axon-gui init` fetches the latest from this repository's `main`.
 

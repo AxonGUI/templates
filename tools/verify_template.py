@@ -75,7 +75,8 @@ def main() -> int:
 
     from PySide6.QtCore import Qt, QTimer  # noqa: PLC0415
     from PySide6.QtWidgets import QApplication  # noqa: PLC0415
-    from axon import Axon, AxonGUI, AxonMagicGUI  # noqa: PLC0415
+    from axon import Axon  # noqa: PLC0415
+    from axon.hosts.pyside6 import AxonGUI, AxonMagicGUI  # noqa: PLC0415
 
     app = QApplication(sys.argv[:1])
     AxonMagicGUI()

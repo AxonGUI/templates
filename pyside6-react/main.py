@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QApplication
 
-from axon import AxonGUI, AxonMagicGUI
+from axon.hosts.pyside6 import AxonGUI, AxonMagicGUI
 
 import controller  # noqa: F401  确保装饰器执行, 把 Controller 注册进来
 

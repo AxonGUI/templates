@@ -17,7 +17,7 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QApplication
 
-from axon import AxonMagicGUI
+from axon.hosts.pyside6 import AxonMagicGUI
 from axon_shell import AxonShellWindow
 
 import controller  # noqa: F401

@@ -10,7 +10,5 @@
     "dev": "npm run dev",
     "index": "index.html"
   },
-  "deps": [
-    "pywebview>=6.2"
-  ]
+  "deps": []
 }

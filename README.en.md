@@ -82,7 +82,7 @@ Every Python-host template directory has a `template.json` — its contract with
   "shell": {
     "main": "shell/main.py",   // frameless window entry
     "index": "shell/index.html", // replacement entry HTML
-    "deps": ["axon-shell>=0.5.8"] // extra deps written to pyproject when --shell is used
+    "deps": ["axon-shell>=0.6.0"] // extra deps written to pyproject when --shell is used
   }
 }
 ```

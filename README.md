@@ -98,7 +98,7 @@ declare module "axon-gui" {
   "shell": {
     "main": "shell/main.py",   // 无边框窗口入口
     "index": "shell/index.html", // 替换入口 HTML
-    "deps": ["axon-shell>=0.5.8"] // --shell 时额外写进 pyproject 的依赖
+    "deps": ["axon-shell>=0.6.0"] // --shell 时额外写进 pyproject 的依赖
   }
 }
 ```

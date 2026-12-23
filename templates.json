@@ -77,6 +77,27 @@
       "title": "Tauri 2 + Angular",
       "aliases": [],
       "description": "Tauri 2 + Angular：Rust 宿主 + 系统 WebView，控制器写在 src-tauri。"
+    },
+    {
+      "id": "mygo-vue",
+      "dir": "mygo-vue",
+      "title": "MyGo + Vue 3",
+      "aliases": [],
+      "description": "MyGo（Go）+ Vue 3：Go 宿主 + 系统 WebView，控制器写在 host/main.go。"
+    },
+    {
+      "id": "mygo-react",
+      "dir": "mygo-react",
+      "title": "MyGo + React 19",
+      "aliases": [],
+      "description": "MyGo（Go）+ React 19：Go 宿主 + 系统 WebView，控制器写在 host/main.go。"
+    },
+    {
+      "id": "mygo-angular",
+      "dir": "mygo-angular",
+      "title": "MyGo + Angular 22",
+      "aliases": [],
+      "description": "MyGo（Go）+ Angular 22：Go 宿主 + 系统 WebView，控制器写在 host/main.go。"
     }
   ]
 }

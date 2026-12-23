@@ -1,73 +1,205 @@
 version: 2
 updates:
-  # 三套模板各自一套依赖；major 一律不提（Angular/Vite 的 major 迁移要看 release notes）。
+  # 模板各自的依赖；major 一律不提（Angular/Vite 的 major 迁移要看 release notes）。
   - package-ecosystem: pip
-    directory: /vue
+    directory: /pyside6-vue
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      vue-python:
+      pyside6-vue-python:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
-    directory: /vue/web
+    directory: /pyside6-vue/web
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      vue-web:
+      pyside6-vue-web:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
-    directory: /react
+    directory: /pyside6-react
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      react-python:
+      pyside6-react-python:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
-    directory: /react/web
+    directory: /pyside6-react/web
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      react-web:
+      pyside6-react-web:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
-    directory: /angular
+    directory: /pyside6-angular
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      angular-python:
+      pyside6-angular-python:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
-    directory: /angular/web
+    directory: /pyside6-angular/web
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      angular-web:
+      pyside6-angular-web:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip
+    directory: /pywebview-vanilla
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pywebview-vanilla-python:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /pywebview-vanilla/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pywebview-vanilla-web:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip
+    directory: /pywebview-vue
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pywebview-vue-python:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /pywebview-vue/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pywebview-vue-web:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip
+    directory: /pywebview-react
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pywebview-react-python:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /pywebview-react/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pywebview-react-web:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: pip
+    directory: /pywebview-angular
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pywebview-angular-python:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /pywebview-angular/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      pywebview-angular-web:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /tauri-vue/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      tauri-vue-web:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /tauri-react/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      tauri-react-web:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /tauri-angular/web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      tauri-angular-web:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:

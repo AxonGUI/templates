@@ -60,7 +60,7 @@ jobs:
       - name: 装 axon-gui / axon-shell
         run: |
           python -m pip install -U pip
-          python -m pip install --upgrade "axon-gui[qt]>=7.0.0" "axon-shell>=0.6.0"
+          python -m pip install --upgrade "axon-gui[qt]>=7.1.0" "axon-shell>=0.6.0"
       - name: lockfile 与 package.json 对齐
         working-directory: ${{ matrix.template }}/web
         run: node ../../tools/check_lockfile.cjs .
@@ -99,7 +99,7 @@ jobs:
         run: |
           /usr/bin/python3.12 -m venv --system-site-packages /tmp/pwvenv
           /tmp/pwvenv/bin/pip install -U pip
-          /tmp/pwvenv/bin/pip install "axon-gui[webview]>=7.0.0"
+          /tmp/pwvenv/bin/pip install "axon-gui[webview]>=7.1.0"
           /tmp/pwvenv/bin/python -c "import gi; print('PyGObject', gi.__file__)"
       - name: lockfile 与 package.json 对齐
         working-directory: ${{ matrix.template }}/web
@@ -109,6 +109,9 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm run build
+      - name: 类型生成物没漂移
+        working-directory: ${{ matrix.template }}/web
+        run: PATH="/tmp/pwvenv/bin:$PATH" npm run types:check
       - name: 开窗 → 调 Python → 断言回包
         run: xvfb-run -a -s "-screen 0 1280x900x24" /tmp/pwvenv/bin/python tools/verify_pywebview_template.py ${{ matrix.template }}
 
@@ -124,6 +127,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
       - uses: dtolnay/rust-toolchain@stable
       - name: 装 Tauri Linux 依赖
         run: |
@@ -131,13 +137,18 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf \
             libgtk-3-dev libsoup-3.0-dev
+      - name: 装 axon-gui（类型生成 CLI）
+        run: python -m pip install -U pip && python -m pip install "axon-gui>=7.1.0"
+      - name: 装前端依赖并校验类型生成物
+        working-directory: ${{ matrix.template }}/web
+        run: |
+          npm install --no-audit --no-fund
+          npm run types:check
       - name: 构建前端
         working-directory: ${{ matrix.template }}/web
         env:
           VITE_AXON_VERIFY: "1"
-        run: |
-          npm install --no-audit --no-fund
-          npm run build
+        run: npm run build
       - name: 编译 src-tauri
         working-directory: ${{ matrix.template }}/src-tauri
         run: cargo build --release
@@ -161,6 +172,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
       - uses: actions/setup-go@v5
         with:
           go-version: "1.27.x"
@@ -169,13 +183,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev xvfb
+      - name: 装 axon-gui（类型生成 CLI）
+        run: python -m pip install -U pip && python -m pip install "axon-gui>=7.1.0"
+      - name: 装前端依赖并校验类型生成物
+        working-directory: ${{ matrix.template }}/web
+        run: |
+          npm install --no-audit --no-fund
+          npm run types:check
       - name: 构建前端
         working-directory: ${{ matrix.template }}/web
         env:
           VITE_AXON_VERIFY: "1"
-        run: |
-          npm install --no-audit --no-fund
-          npm run build
+        run: npm run build
       - name: 编译 Go 宿主
         working-directory: ${{ matrix.template }}/host
         run: go build -o axon-template .

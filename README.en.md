@@ -1,9 +1,9 @@
 # Axon templates
 
-Application templates for `axon-gui init`: three hosts (PySide6 / pywebview / Tauri 2) × frontend frameworks, ten templates in total.
+Application templates for `axon-gui init`: four hosts (PySide6 / pywebview / Tauri 2 / MyGo) × frontend frameworks, 13 templates in total.
 
 ```bash
-axon-gui init --list                        # all ten templates
+axon-gui init --list                        # all 13 templates
 axon-gui init myapp -t pyside6-vue          # default: PySide6 + Vue 3
 axon-gui init myapp -t pyside6-react        # PySide6 + React 19
 axon-gui init myapp -t pyside6-angular      # PySide6 + Angular 22
@@ -16,18 +16,27 @@ axon-gui init myapp -t pywebview-angular    # pywebview + Angular 22
 
 `vue` / `react` / `angular` are aliases of `pyside6-*`; `pywebview` is an alias of `pywebview-vanilla`.
 
-`axon-gui init` only generates the seven Python-host templates (three PySide6 + four pywebview). The three Tauri 2 templates (`tauri-*`) have no `template.json` and the CLI does not generate a Rust project, so `init` cannot produce them; clone this repository and build/run directly:
+`axon-gui init` only generates the seven Python-host templates (three PySide6 + four pywebview). The three Tauri 2 templates (`tauri-*`) and the three MyGo templates (`mygo-*`) have no `template.json`, and the CLI does not generate Rust / Go projects, so `init` cannot produce them; clone this repository and build/run directly:
 
 ```bash
 cd tauri-vue/web && npm install && npm run build && cd ..
 cd src-tauri && cargo run --release         # needs the Rust toolchain and Tauri system deps
 ```
 
-`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (7.0.0).
+`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (7.1.0).
+
+The three MyGo templates (`mygo-*`) are built the same way after cloning, with Go 1.27+ and a system WebView (WebKitGTK 4.1 on Linux):
+
+```bash
+cd mygo-vue/web && npm install && npm run build && cd ..
+cd host && go run .                          # Go controller lives in host/main.go
+```
+
+`mygo-vue` can be replaced with `mygo-react` / `mygo-angular`; `host/go.mod` depends on `github.com/AxonGUI/Axon/hosts/go/mygo` (`hosts/go/mygo/v0.1.0`).
 
 Templates are not released with the framework; `axon-gui init` fetches the latest from this repository's `main`.
 
-## Ten templates
+## Thirteen templates
 
 | id | host | frontend | build output | entry HTML | `--shell` |
 | --- | --- | --- | --- | --- | --- |
@@ -41,6 +50,9 @@ Templates are not released with the framework; `axon-gui init` fetches the lates
 | `tauri-vue` | Tauri 2 (Rust) | Vue 3 + Vite + TS | `dist` | `web/index.html` | — |
 | `tauri-react` | Tauri 2 (Rust) | React 19 + Vite + TS | `dist` | `web/index.html` | — |
 | `tauri-angular` | Tauri 2 (Rust) | Angular 22 | `dist/browser` | `web/src/index.html` | — |
+| `mygo-vue` | MyGo (Go) | Vue 3 + Vite + TS | `dist` | `web/index.html` | — |
+| `mygo-react` | MyGo (Go) | React 19 + Vite + TS | `dist` | `web/index.html` | — |
+| `mygo-angular` | MyGo (Go) | Angular 22 | `dist/browser` | `web/src/index.html` | — |
 
 Every template builds with `npm run build`.
 
@@ -48,17 +60,16 @@ Every template builds with `npm run build`.
 
 ## Generated types
 
-The six Vue / React / Angular framework templates on PySide6 and pywebview ship two scripts:
+All 13 templates ship two scripts:
 
 ```bash
-npm run types        # regenerate web/src/axon.generated.ts
+npm run types        # regenerate web/src/axon.generated.ts (and the Rust/Go client)
 npm run types:check  # verify only (CI fails when the file is stale)
 ```
 
-The Vue and React templates also wire `axon-gui/vite-plugin`, which regenerates on `npm run dev` start and on save.
-Angular has no Vite, so run `npm run types` manually after changing the Python controller.
-
-`pywebview-vanilla` is plain TypeScript and has no such scripts. The three Tauri templates keep their controllers in Rust; `axon-gui types` only scans Python controllers, so the template's `web/src/axon.generated.ts` is an example to edit by hand against `#[axon_controller::controller]`.
+- PySide6 / pywebview (7 templates) read Python controllers; Vue and React also wire `axon-gui/vite-plugin`, which regenerates on `npm run dev` start and on save. Angular has no Vite, so run `npm run types` manually after changing the controller.
+- Tauri (3 templates) read the Rust controller in `src-tauri/src/main.rs` and generate `web/src/axon.generated.ts` plus `src-tauri/src/axon_generated.rs` (frontend controller → typed Rust client).
+- MyGo (3 templates) read the Go controller in `host/main.go` and generate `web/src/axon.generated.ts` plus `host/axon_generated.go` (frontend controller → typed Go client).
 
 ## Contract
 

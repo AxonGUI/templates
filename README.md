@@ -60,17 +60,16 @@ cd host && go run .                          # Go 控制器写在 host/main.go
 
 ## 类型补全
 
-PySide6 与 pywebview 的 6 套框架模板（Vue / React / Angular）带两个脚本：
+全部 13 套模板都带两个脚本：
 
 ```bash
-npm run types        # 重新生成 web/src/axon.generated.ts
+npm run types        # 重新生成 web/src/axon.generated.ts（以及 Rust/Go 客户端）
 npm run types:check  # 只校验（CI 用，生成物过期会失败）
 ```
 
-Vue / React 模板还接了 `axon-gui/vite-plugin`：`npm run dev` 启动时和保存文件时自动重生成。
-Angular 没有 Vite，改完 Python 控制器后手动跑一次 `npm run types`。
-
-`pywebview-vanilla` 是原生 TS，没有这两个脚本；Tauri 模板（3 套）的控制器写在 Rust 里，MyGo 模板（3 套）写在 Go 里，`axon-gui types` 只扫 Python 控制器，模板里的 `web/src/axon.generated.ts` 仅作示例，按 `#[axon_controller::controller]` 手改。
+- PySide6 / pywebview（7 套）读 Python 控制器；Vue / React 还接了 `axon-gui/vite-plugin`，`npm run dev` 启动时和保存文件时自动重生成。Angular 没有 Vite，改完控制器后手动跑一次 `npm run types`。
+- Tauri（3 套）读 `src-tauri/src/main.rs` 的 Rust 控制器，生成 `web/src/axon.generated.ts` 与 `src-tauri/src/axon_generated.rs`（前端控制器 → Rust 调用客户端）。
+- MyGo（3 套）读 `host/main.go` 的 Go 控制器，生成 `web/src/axon.generated.ts` 与 `host/axon_generated.go`（前端控制器 → Go 调用客户端）。
 
 生成物长这样（举例）：
 

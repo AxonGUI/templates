@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "types": "axon-gui types",
+    "types:check": "axon-gui types --check"
   },
   "dependencies": {
     "@types/node": "^26.6.11",
-    "axon-gui": "^3.0.0",
+    "axon-gui": "^3.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

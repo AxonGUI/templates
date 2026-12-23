@@ -4,6 +4,8 @@ use std::path::PathBuf;
 
 use axon_tauri_host::builder;
 
+mod axon_generated;
+
 struct Greeter;
 
 #[axon_controller::controller]

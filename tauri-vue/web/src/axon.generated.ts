@@ -4,10 +4,10 @@
  */
 
 export interface AxonRegistry {
-  /** 窗口: TemplateView */
+  /** 窗口: * */
   Greeter: {
-    add(a?: number, b?: number): Promise<number>;
-    greet(name?: string): Promise<string>;
+    add(a: number, b: number): Promise<number>;
+    greet(name: string): Promise<string>;
   };
 }
 

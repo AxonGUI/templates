@@ -23,7 +23,7 @@ cd tauri-vue/web && npm install && npm run build && cd ..
 cd src-tauri && cargo run --release         # needs the Rust toolchain and Tauri system deps
 ```
 
-`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (7.0.0).
+`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (7.1.0).
 
 The three MyGo templates (`mygo-*`) are built the same way after cloning, with Go 1.27+ and a system WebView (WebKitGTK 4.1 on Linux):
 

@@ -23,7 +23,7 @@ cd tauri-vue/web && npm install && npm run build && cd ..
 cd src-tauri && cargo run --release         # 需要 Rust 工具链与 Tauri 系统依赖
 ```
 
-`tauri-vue` 可换成 `tauri-react` / `tauri-angular`。Rust 控制器写在 `src-tauri/src/main.rs`（`#[axon_controller::controller]`），前端照常 `await AxonInit()`；`src-tauri/Cargo.toml` 用 git tag 依赖 `axon-tauri-host` / `axon-controller`（7.1.0）。
+`tauri-vue` 可换成 `tauri-react` / `tauri-angular`。Rust 控制器写在 `src-tauri/src/main.rs`（`#[axon_controller::controller]`），前端照常 `await AxonInit()`；`src-tauri/Cargo.toml` 用 git tag 依赖 `axon-tauri-host` / `axon-controller`（7.1.1）。
 
 MyGo 3 套（`mygo-*`）同样克隆后构建，需要 Go 1.27+ 与系统 WebView（Linux 为 WebKitGTK 4.1）：
 
@@ -67,7 +67,8 @@ npm run types        # 重新生成 web/src/axon.generated.ts（以及 Rust/Go �
 npm run types:check  # 只校验（CI 用，生成物过期会失败）
 ```
 
-- PySide6 / pywebview（7 套）读 Python 控制器；Vue / React 还接了 `axon-gui/vite-plugin`，`npm run dev` 启动时和保存文件时自动重生成。Angular 没有 Vite，改完控制器后手动跑一次 `npm run types`。
+- PySide6 / pywebview（7 套）读 Python 控制器。9 套 Vite 模板（Vue / React / vanilla）都接了 `axon-gui/vite-plugin`；4 套 Angular 由 `npm run dev` / `npm start` 的包装脚本（`web/scripts/axon-dev.mjs`）在启动和保存文件时自动重生成。`npm run build` 不跑生成器。
+- 每套模板入口都注册了一个示例前端控制器 `Page`（`AxonController.register("Page", { setTitle(...) })`），所以两端类型生成开箱即非空；删掉后重新生成即可回到空壳。
 - Tauri（3 套）读 `src-tauri/src/main.rs` 的 Rust 控制器，生成 `web/src/axon.generated.ts` 与 `src-tauri/src/axon_generated.rs`（前端控制器 → Rust 调用客户端）。
 - MyGo（3 套）读 `host/main.go` 的 Go 控制器，生成 `web/src/axon.generated.ts` 与 `host/axon_generated.go`（前端控制器 → Go 调用客户端）。
 
@@ -109,7 +110,7 @@ declare module "axon-gui" {
   "shell": {
     "main": "shell/main.py",   // 无边框窗口入口
     "index": "shell/index.html", // 替换入口 HTML
-    "deps": ["axon-shell>=0.6.0"] // --shell 时额外写进 pyproject 的依赖
+    "deps": ["axon-shell>=0.6.2"] // --shell 时额外写进 pyproject 的依赖
   }
 }
 ```

@@ -3,9 +3,9 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "node scripts/axon-dev.mjs",
     "build": "ng build",
-    "dev": "ng serve",
+    "dev": "node scripts/axon-dev.mjs",
     "types": "axon-gui types",
     "types:check": "axon-gui types --check"
   },
@@ -20,7 +20,7 @@
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.16.3",
-    "axon-gui": "^3.1.0"
+    "axon-gui": "^3.1.1"
   },
   "devDependencies": {
     "@angular/build": "^22.3.0",

@@ -1,9 +1,17 @@
 import * as AxonLib from "axon-gui";
-import { AxonInit } from "axon-gui";
+import { AxonController, AxonInit } from "axon-gui";
 import { bootstrapPywebview } from "./axon-pywebview";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { appConfig } from "./app/app.config";
 import { App } from "./app/app";
+
+// 前端控制器示例：`axon-gui types` 据此生成 controller/js_controllers.py 与宿主客户端。
+AxonController.register("Page", {
+  setTitle(title: string): string {
+    document.title = title;
+    return document.title;
+  },
+});
 
 // 先把界面挂上去：连不上后端也要能看到页面，不能白屏。
 void bootstrapApplication(App, appConfig).catch((err) => console.error(err));

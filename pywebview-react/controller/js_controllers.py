@@ -12,10 +12,13 @@ from __future__ import annotations
 
 from typing import Any, Protocol, cast
 
-# 没有在前端源码里找到 AxonController.register(...)
+class Page(Protocol):
+    """前端注册的控制器。"""
+    def setTitle(self, title: str) -> str: ...
+
 class AxonJsApi(Protocol):
     """所有已注册的前端控制器（跨窗口时是并集）。"""
-    ...
+    Page: Page
 
 def connect(web_name: str = "*") -> AxonJsApi:
     """拿到带类型的前端控制器入口。运行时就是 ``Axon(web_name)``。"""

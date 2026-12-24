@@ -14,7 +14,7 @@
     "main": "shell/main.py",
     "index": "shell/index.html",
     "deps": [
-      "axon-shell>=0.6.0"
+      "axon-shell>=0.6.2"
     ]
   }
 }

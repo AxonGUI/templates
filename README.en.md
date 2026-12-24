@@ -23,7 +23,7 @@ cd tauri-vue/web && npm install && npm run build && cd ..
 cd src-tauri && cargo run --release         # needs the Rust toolchain and Tauri system deps
 ```
 
-`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (7.1.0).
+`tauri-vue` can be replaced with `tauri-react` / `tauri-angular`. The Rust controller lives in `src-tauri/src/main.rs` (`#[axon_controller::controller]`), the page still does `await AxonInit()`, and `src-tauri/Cargo.toml` pins `axon-tauri-host` / `axon-controller` by git tag (7.1.1).
 
 The three MyGo templates (`mygo-*`) are built the same way after cloning, with Go 1.27+ and a system WebView (WebKitGTK 4.1 on Linux):
 
@@ -67,7 +67,8 @@ npm run types        # regenerate web/src/axon.generated.ts (and the Rust/Go cli
 npm run types:check  # verify only (CI fails when the file is stale)
 ```
 
-- PySide6 / pywebview (7 templates) read Python controllers; Vue and React also wire `axon-gui/vite-plugin`, which regenerates on `npm run dev` start and on save. Angular has no Vite, so run `npm run types` manually after changing the controller.
+- PySide6 / pywebview (7 templates) read Python controllers. All 9 Vite templates (Vue / React / vanilla) wire `axon-gui/vite-plugin`; the 4 Angular templates use a `npm run dev` / `npm start` wrapper (`web/scripts/axon-dev.mjs`) that regenerates on start and on save. `npm run build` never runs the generator.
+- Every template entry registers a sample frontend controller `Page` (`AxonController.register("Page", { setTitle(...) })`), so both directions are non-empty out of the box; delete it and regenerate for empty shells.
 - Tauri (3 templates) read the Rust controller in `src-tauri/src/main.rs` and generate `web/src/axon.generated.ts` plus `src-tauri/src/axon_generated.rs` (frontend controller → typed Rust client).
 - MyGo (3 templates) read the Go controller in `host/main.go` and generate `web/src/axon.generated.ts` plus `host/axon_generated.go` (frontend controller → typed Go client).
 
@@ -93,7 +94,7 @@ Every Python-host template directory has a `template.json` — its contract with
   "shell": {
     "main": "shell/main.py",   // frameless window entry
     "index": "shell/index.html", // replacement entry HTML
-    "deps": ["axon-shell>=0.6.0"] // extra deps written to pyproject when --shell is used
+    "deps": ["axon-shell>=0.6.2"] // extra deps written to pyproject when --shell is used
   }
 }
 ```

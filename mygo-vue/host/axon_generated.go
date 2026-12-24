@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"time"
+
+	axon "github.com/AxonGUI/Axon/sdk/go"
 )
 
 const axonJsDefaultTimeout = 10 * time.Second
@@ -16,7 +18,23 @@ func ConnectAxonJs() *AxonJsApi {
 	return &AxonJsApi{}
 }
 
-// 没有在前端源码里找到 AxonController.register(...)
+func (a *AxonJsApi) Page() *PageApi {
+	return &PageApi{}
+}
+
+type PageApi struct{}
+
+// 调用前端方法 setTitle
+func (a *PageApi) SetTitle(title string) (string, error) {
+	args := []any{}
+	args = append(args, title)
+	raw, err := axon.JSCall("Page", "setTitle", args, axonJsDefaultTimeout)
+	if err != nil {
+		var zero string
+		return zero, err
+	}
+	return decodeAxonJSON[string](raw, "Page.setTitle")
+}
 
 func decodeAxonJSON[T any](raw any, path string) (T, error) {
 	var out T

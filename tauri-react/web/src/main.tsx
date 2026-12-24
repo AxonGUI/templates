@@ -1,10 +1,18 @@
 import * as AxonLib from "axon-gui";
-import { AxonInit } from "axon-gui";
+import { AxonController, AxonInit } from "axon-gui";
 import { bootstrapTauri } from "./axon-tauri";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./style.css";
+
+// 前端控制器示例：`axon-gui types` 据此生成 controller/js_controllers.py 与宿主客户端。
+AxonController.register("Page", {
+  setTitle(title: string): string {
+    document.title = title;
+    return document.title;
+  },
+});
 
 // 先把界面挂上去：连不上后端也要能看到页面，不能白屏。
 createRoot(document.getElementById("root")!).render(

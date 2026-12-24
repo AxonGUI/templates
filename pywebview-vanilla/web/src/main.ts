@@ -1,5 +1,13 @@
-import { Axon, AxonInit, PyWebviewTransport, setTransport } from "axon-gui";
+import { Axon, AxonController, AxonInit, PyWebviewTransport, setTransport } from "axon-gui";
 import "./style.css";
+
+// 前端控制器示例：`axon-gui types` 据此生成 controller/js_controllers.py 与宿主客户端。
+AxonController.register("Page", {
+  setTitle(title: string): string {
+    document.title = title;
+    return document.title;
+  },
+});
 
 // 启动失败时把原因留在窗口里：契约测试只读这个对象，不用翻浏览器控制台。
 const ready = (value: unknown) => {

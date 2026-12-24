@@ -15,9 +15,24 @@ impl AxonJsApi {
     pub fn new() -> Self {
         Self
     }
-    // 没有在前端源码里找到 AxonController.register(...)
+    pub fn page(&self) -> Page {
+        Page
+    }
 }
 
 pub fn connect() -> AxonJsApi {
     AxonJsApi
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct Page;
+
+impl Page {
+    /// 调用前端方法 `setTitle`。
+    pub fn set_title(&self, title: String) -> Result<String, String> {
+        let mut args: Vec<serde_json::Value> = Vec::new();
+        args.push(json!(title));
+        let value = axon_controller::js::call("Page", "setTitle", args, DEFAULT_TIMEOUT_MS)?;
+        serde_json::from_value::<String>(value).map_err(|e| format!("Page.setTitle: {e}"))
+    }
 }

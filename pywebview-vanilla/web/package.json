@@ -11,7 +11,7 @@
     "types:check": "axon-gui types --check"
   },
   "dependencies": {
-    "axon-gui": "^3.1.0"
+    "axon-gui": "^3.1.1"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

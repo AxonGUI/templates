@@ -23,7 +23,7 @@ cd tauri-vue/web && npm install && npm run build && cd ..
 cd src-tauri && cargo run --release         # 需要 Rust 工具链与 Tauri 系统依赖
 ```
 
-`tauri-vue` 可换成 `tauri-react` / `tauri-angular`。Rust 控制器写在 `src-tauri/src/main.rs`（`#[axon_controller::controller]`），前端照常 `await AxonInit()`；`src-tauri/Cargo.toml` 用 git tag 依赖 `axon-tauri-host` / `axon-controller`（7.2.0）。
+`tauri-vue` 可换成 `tauri-react` / `tauri-angular`。Rust 控制器写在 `src-tauri/src/main.rs`（`#[axon_controller::controller]`），前端照常 `await AxonInit()`；`src-tauri/Cargo.toml` 用 git tag 依赖 `axon-tauri-host` / `axon-controller`（7.3.0）。
 
 MyGo 3 套（`mygo-*`）同样克隆后构建，需要 Go 1.27+ 与系统 WebView（Linux 为 WebKitGTK 4.1）：
 
@@ -110,7 +110,7 @@ declare module "axon-gui" {
   "shell": {
     "main": "shell/main.py",   // 无边框窗口入口
     "index": "shell/index.html", // 替换入口 HTML
-    "deps": ["axon-shell>=0.6.3"] // --shell 时额外写进 pyproject 的依赖
+    "deps": ["axon-shell>=0.6.4"] // --shell 时额外写进 pyproject 的依赖
   }
 }
 ```
